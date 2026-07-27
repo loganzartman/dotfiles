@@ -6,13 +6,14 @@ if empty(glob(data_dir . '/autoload/plug.vim'))
 endif
 
 " Install missing plugins
-autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
-  \| PlugInstall --sync | source $MYVIMRC
-\| endif
+autocmd VimEnter *
+  \  if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+  \|   PlugInstall --sync | source $MYVIMRC
+  \| endif
 
 call plug#begin()
 Plug 'tpope/vim-surround'
-Plug 'drewtempelmeyer/palenight.vim'
+Plug 'tinted-theming/base16-vim'
 
 " syntax
 Plug 'leafgarland/typescript-vim'
@@ -50,9 +51,11 @@ if (has("termguicolors"))
   set termguicolors
 endif
 
-"Theme
-set background=dark
-colorscheme palenight 
+"base16 theme (BASE16_THEME is set by `theme()` in theme-util.zsh)
+if exists('$BASE16_THEME') && (!exists('g:colors_name') || g:colors_name !=# 'base16-' . $BASE16_THEME)
+  let base16colorspace=256
+  execute 'colorscheme base16-' . $BASE16_THEME
+endif
 
 "Extra syntax
 autocmd BufNewFile,BufRead *.tsx,*.jsx set filetype=typescriptreact
