@@ -1,18 +1,50 @@
-/* Compact Ghostty header bar + tabs (values in logical px; libadwaita defaults in comments) */
+/* Compact Ghostty tab bar, colored to match KDE BreezeDarker.
+ * Assumes gtk-titlebar-style = tabs: there is no headerbar node; the tab bar
+ * (with buttons in .start-action / .end-action) *is* the titlebar.
+ * Values in logical px; libadwaita 1.10 defaults in comments.
+ * Only the titlebar is themed; terminal colors come from the shell's base16 theme.
+ * Accent color is left alone: libadwaita already picks it up from KDE via the portal. */
 
-headerbar { min-height: 0; }                                   /* 46-47 */
-headerbar > windowhandle > box { padding: 2px 4px; }           /* 6px 7px */
+/* BreezeDarker [Colors:Header] from ~/.config/kdeglobals */
+:root {
+  --headerbar-bg-color: #16181a;        /* Header BackgroundNormal */
+  --headerbar-backdrop-color: #141516;  /* Header[Inactive] BackgroundNormal */
+  --headerbar-fg-color: #fcfcfc;        /* Header ForegroundNormal */
+  --headerbar-shade-color: rgba(0, 0, 0, 0.5);
+}
 
-/* tab strip */
-tabbar .box { padding: 0; }                                    /* 0 1px 1px */
+/* Bar is 40px: 16px of empty, draggable space above 24px tabs; nothing below, so
+ * tabs meet the terminal. The 16px is a margin on the tab strip only (margin space
+ * still belongs to the bar, so it drags the window), letting the buttons center on
+ * the full bar height. */
+tabbar .box { padding: 0 2px; box-shadow: none; }              /* 0 1px 1px, inset 0 -1px shade */
+tabbar .box > scrolledwindow { margin-top: 16px; }
+/* gtk-toolbar-style = flat makes the bar transparent; paint the Breeze header color back on */
+tabbar .box { background-color: var(--headerbar-bg-color); }
+tabbar .box:backdrop { background-color: var(--headerbar-backdrop-color); }
+
 tabbar tabbox { min-height: 0; padding-top: 0; padding-bottom: 0; }  /* 34 + 6/6 */
-tabbar tab { min-height: 22px; padding: 1px 4px; border-radius: 7px; }  /* 26 + 4 */
-tabbar tab button.image-button { min-width: 20px; min-height: 20px; }   /* 24 */
-tabbar .start-action, tabbar .end-action { padding-top: 0; padding-bottom: 0; }
+tabbar tab { min-height: 24px; padding: 0 4px; border-radius: 5px 5px 0 0; } /* 26 + 4, r9 */
+tabbar tabbox > tabboxchild { border-radius: 5px 5px 0 0; }   /* 9 */
+tabbar tab button.image-button { min-width: 16px; min-height: 16px; } /* 24 */
 
-/* new-tab / menu buttons */
-headerbar button { min-height: 22px; min-width: 22px; padding: 1px 4px; }  /* 24 + 5/10 */
+/* Breeze-style selected tab: slightly raised, with an accent line on top */
+tabbar tab:selected,
+tabbar tabbox.single-tab tab {
+  background-color: rgba(252, 252, 252, 0.08);
+  box-shadow: inset 0 2px var(--accent-bg-color);
+}
+tabbar tab:hover:not(:selected) { background-color: rgba(252, 252, 252, 0.04); }
 
-/* window controls */
-windowcontrols > button { min-height: 22px; min-width: 22px; padding: 1px; }  /* 24 + 5 */
-windowcontrols > button > image { padding: 3px; }              /* 4 */
+/* New-tab/menu buttons and window controls. Their nested nodes carry assorted
+ * vertical margins/paddings, so zero them all, then size the buttons explicitly.
+ * 10px + 20px button + 10px = 40px bar, so buttons center on the whole bar. */
+tabbar .start-action, tabbar .end-action { padding-top: 10px; padding-bottom: 10px; }  /* 6px 5px */
+tabbar .start-action *, tabbar .end-action * {
+  min-height: 0; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0;
+}
+tabbar .start-action button, tabbar .end-action button {
+  min-height: 20px; min-width: 20px; padding-left: 4px; padding-right: 4px;  /* 24 + 5/10 */
+}
+tabbar .end-action windowcontrols > button { padding: 0 3px; }
+tabbar .end-action windowcontrols > button > image { padding: 2px; }  /* 4 */

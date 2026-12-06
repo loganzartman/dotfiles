@@ -63,3 +63,5 @@ cursor-style = block
 gtk-titlebar-style = tabs
 window-decoration = client
 gtk-custom-css = /home/logan/.config/ghostty/compact.css
+# no shadow under the tab bar, so the selected tab runs straight into the terminal
+gtk-toolbar-style = flat
