@@ -10,5 +10,7 @@
 .config/*
 !.config/theme-util.zsh
 !.config/starship.toml
+!.config/ghostty/
+!.config/ghostty/*
 
 *storybook.log

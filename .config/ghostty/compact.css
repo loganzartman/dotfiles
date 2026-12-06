@@ -1,0 +1,18 @@
+/* Compact Ghostty header bar + tabs (values in logical px; libadwaita defaults in comments) */
+
+headerbar { min-height: 0; }                                   /* 46-47 */
+headerbar > windowhandle > box { padding: 2px 4px; }           /* 6px 7px */
+
+/* tab strip */
+tabbar .box { padding: 0; }                                    /* 0 1px 1px */
+tabbar tabbox { min-height: 0; padding-top: 0; padding-bottom: 0; }  /* 34 + 6/6 */
+tabbar tab { min-height: 22px; padding: 1px 4px; border-radius: 7px; }  /* 26 + 4 */
+tabbar tab button.image-button { min-width: 20px; min-height: 20px; }   /* 24 */
+tabbar .start-action, tabbar .end-action { padding-top: 0; padding-bottom: 0; }
+
+/* new-tab / menu buttons */
+headerbar button { min-height: 22px; min-width: 22px; padding: 1px 4px; }  /* 24 + 5/10 */
+
+/* window controls */
+windowcontrols > button { min-height: 22px; min-width: 22px; padding: 1px; }  /* 24 + 5 */
+windowcontrols > button > image { padding: 3px; }              /* 4 */
