@@ -1,20 +1,20 @@
 setopt autocd
 export PATH="$PATH:$HOME/.local/bin"
 
-# load zgen
-source "${HOME}/.zgen/zgen.zsh"
-if ! zgen saved; then
+# load zgenom
+source "${HOME}/.zgenom/zgenom.zsh"
+if ! zgenom saved; then
   # specify plugins here
-  zgen load zsh-users/zsh-history-substring-search
-  zgen load zsh-users/zsh-syntax-highlighting
-  zgen load trystan2k/zsh-tab-title
-  zgen load tinted-theming/base16-shell
+  zgenom load zsh-users/zsh-history-substring-search
+  zgenom load zsh-users/zsh-syntax-highlighting
+  zgenom load trystan2k/zsh-tab-title
+  zgenom load tinted-theming/base16-shell
 
-  zgen clone junegunn/fzf
-  zgen clone ajeetdsouza/zoxide
+  zgenom clone junegunn/fzf
+  zgenom clone ajeetdsouza/zoxide
 
   # generate the init script from plugins above
-  zgen save
+  zgenom save
 fi
 
 # zsh-history-substring-search configuration
@@ -23,20 +23,20 @@ bindkey "$terminfo[kcud1]" history-substring-search-down
 HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
 
 # setup fzf
-export PATH="$PATH:$ZGEN_DIR/junegunn/fzf-master/bin"
+export PATH="$PATH:$ZGEN_DIR/junegunn/fzf/___/bin"
 if ! type "fzf" > /dev/null; then
-  $HOME/.zgen/junegunn/fzf-master/install --bin
+  $ZGEN_DIR/junegunn/fzf/___/install --bin
 fi
 source <(fzf --zsh)
 
 # setup zoxide
 if ! type "zoxide" > /dev/null; then
-  $ZGEN_DIR/ajeetdsouza/zoxide-main/install.sh
+  $ZGEN_DIR/ajeetdsouza/zoxide/___/install.sh
 fi
 eval "$(zoxide init zsh)"
 
 # terminal colors
-source "$ZGEN_DIR/tinted-theming/base16-shell-main/profile_helper.sh" 2>/dev/null
+source "$ZGEN_DIR/tinted-theming/base16-shell/___/profile_helper.sh" 2>/dev/null
 source "$HOME/.config/theme-util.zsh"
 theme system
 
