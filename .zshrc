@@ -60,8 +60,9 @@ esac
 
 # autoinstall nvm
 export NVM_DIR="$HOME/.nvm"
+NVM_TARGET_VER="${NVM_TARGET_VER:-0.41.0}"
 if [ ! -d "$NVM_DIR" ]; then
-  curl -o- "https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_TARGET_VER}/install.sh" | bash
+  curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_TARGET_VER}/install.sh" | PROFILE=/dev/null bash
 fi
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm

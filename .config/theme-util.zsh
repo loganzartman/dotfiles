@@ -19,7 +19,7 @@ get_system_theme() {
     local scheme
     scheme=$(kreadconfig5 --group General --key ColorScheme 2>/dev/null \
           || kreadconfig6 --group General --key ColorScheme 2>/dev/null)
-    [[ "${scheme,,}" == *"dark"* ]] && echo dark || echo light
+    [[ "${scheme:l}" == *"dark"* ]] && echo dark || echo light
 
   else
     echo dark
