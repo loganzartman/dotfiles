@@ -24,3 +24,9 @@ elif command -v pacman >/dev/null 2>&1; then
 else
   echo "No recognized package manager found."
 fi
+
+# shared ssh-agent via systemd (Linux)
+if [ "$(uname -s)" = Linux ] && systemctl --user cat ssh-agent.socket >/dev/null 2>&1; then
+  echo "Enabling ssh-agent.socket..."
+  systemctl --user enable --now ssh-agent.socket
+fi

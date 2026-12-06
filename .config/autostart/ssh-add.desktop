@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SSH Key Agent
+Comment=Load SSH keys at login, passphrase from KDE Wallet
+TryExec=/usr/bin/ksshaskpass
+Exec=env SSH_ASKPASS=/usr/bin/ksshaskpass SSH_ASKPASS_REQUIRE=prefer /usr/bin/ssh-add -q
+OnlyShowIn=KDE;
+NoDisplay=true

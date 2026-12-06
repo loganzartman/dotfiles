@@ -12,5 +12,9 @@
 !.config/starship.toml
 !.config/ghostty/
 !.config/ghostty/*
+!.config/environment.d/
+!.config/environment.d/ssh.conf
+!.config/autostart/
+!.config/autostart/ssh-add.desktop
 
 *storybook.log

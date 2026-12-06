@@ -54,7 +54,9 @@ case "$(uname -s)" in
   Linux)
     # Linux
     export PATH="$PATH:/usr/bin/code:$HOME/.local/bin/code"
-    eval "$(ssh-agent -s)" > /dev/null 2>&1
+    # prefer the systemd ssh-agent (SSH_AUTH_SOCK from ~/.config/environment.d/ssh.conf);
+    # fall back to a per-shell agent where that isn't set up (e.g. ssh sessions, servers)
+    [ -S "$SSH_AUTH_SOCK" ] || eval "$(ssh-agent -s)" > /dev/null 2>&1
     ;;
 esac
 
